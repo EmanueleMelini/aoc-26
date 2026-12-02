@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Tiny runner for Advent of Code in Lua.
+#
+#   ./aoc new 3            create days/03/ from the template
+#   ./aoc run 3            run days/03/solution.lua
+#   ./aoc file <file.lua>  run any file from the project root (used by the IDE)
+#
+# Which inputs a day runs on is decided by REAL_INPUT at the top of solution.lua:
+# false = example only, true = example and real input.
+
+set -euo pipefail
+cd "$(dirname "$0")"
+
+usage() {
+  sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'
+  exit 1
+}
+
+day_dir() {
+  [[ ${1:-} =~ ^[0-9]+$ ]] || usage
+  printf "days/%02d" "$((10#$1))"
+}
+
+cmd=${1:-}
+case "$cmd" in
+  new)
+    dir=$(day_dir "${2:-}")
+    if [[ -e $dir ]]; then
+      echo "$dir already exists"
+      exit 1
+    fi
+    mkdir -p "$dir"
+    d=${dir#days/}
+    sed -e "s/{{DAY}}/$d/g" -e "s/{{N}}/$((10#$d))/g" template/solution.lua > "$dir/solution.lua"
+    touch "$dir/input.txt" "$dir/example.txt"
+    echo "Created $dir/ (solution.lua, input.txt, example.txt)"
+    ;;
+  run)
+    dir=$(day_dir "${2:-}")
+    if [[ ! -f $dir/solution.lua ]]; then
+      echo "$dir/solution.lua does not exist: create it with  ./aoc new ${2}"
+      exit 1
+    fi
+    lua "$dir/solution.lua"
+    ;;
+  file)
+    [[ -n ${2:-} ]] || usage
+    lua "$2"
+    ;;
+  *)
+    usage
+    ;;
+esac

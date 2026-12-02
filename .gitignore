@@ -1,0 +1,9 @@
+# Advent of Code asks not to redistribute puzzle inputs and texts
+days/**/*.txt
+
+# Local Lua learning material
+learn/
+
+# IDE / OS
+.idea/
+.DS_Store
