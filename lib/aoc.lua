@@ -43,6 +43,15 @@ function M.lines(text)
   return out
 end
 
+-- Splits a string into an array of single characters.
+function M.chars(line)
+  local out = {}
+  for char in line:gmatch(".") do
+    out[#out + 1] = char
+  end
+  return out
+end
+
 -- Turns any value (nested tables included) into a readable string.
 -- print(tbl) only shows "table: 0x...", so use aoc.pp(tbl) when debugging.
 local function dump(v, indent, seen)

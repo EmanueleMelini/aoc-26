@@ -46,7 +46,7 @@ For debugging, `aoc.pp(value)` prints tables with their contents (`print` only s
 ```
 aoc                    runner (new / run / file)
 template/solution.lua  template for each day
-lib/aoc.lua            plumbing: input, read, lines, pp, dump, time
+lib/aoc.lua            plumbing: input, read, lines, chars, pp, dump, time
 lib/utils.lua          parsing and data-structure helpers
 days/NN/solution.lua   one puzzle per folder
 ```
