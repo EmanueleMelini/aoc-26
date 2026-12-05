@@ -12,7 +12,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 usage() {
-  sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'
+  # stderr, so the help still shows when called inside $(...)
+  sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//' >&2
   exit 1
 }
 
